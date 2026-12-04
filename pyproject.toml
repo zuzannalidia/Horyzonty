@@ -1,0 +1,36 @@
+[project]
+name = "horyzonty-travel-planner"
+version = "0.2.0"
+description = "Local-first travel planning with Ollama, LangGraph, Neo4j and Chroma"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "langchain-core>=1,<2",
+  "langchain-ollama>=1,<2",
+  "langchain-chroma>=1,<2",
+  "langchain-text-splitters>=1,<2",
+  "langchain-classic>=1,<2",
+  "langgraph>=1,<2",
+  "chromadb>=1,<2",
+  "neo4j>=5.28,<6",
+  "requests>=2.32,<3",
+  "python-dotenv>=1,<2",
+  "pydantic>=2.10,<3",
+  "httpx[socks]>=0.28,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]

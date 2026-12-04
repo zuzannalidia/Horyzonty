@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+.vscode/
+data/chroma/
+backend/chroma_db/
+# User-supplied article extracts stay local until attribution/licensing is verified.
+data/raw/*.txt
+!data/raw/example.txt
+*.bin
+*.sqlite3
+*.zip

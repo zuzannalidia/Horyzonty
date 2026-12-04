@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Horyzonty — your local travel planning workspace."
+    />
+    <title>Horyzonty · A little further</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Horyzonty home"
+        ><span class="brand-icon">h.</span> horyzonty</a
+      >
+      <div class="sidebar-body">
+        <div class="eyebrow">YOUR NEXT CHAPTER</div>
+        <h1>A little<br />further.</h1>
+        <p class="muted">A place to turn “what if”<br />into a plan.</p>
+        <form id="trip-form">
+          <label for="city">Where to?</label>
+          <input
+            id="city"
+            name="city"
+            value="Lisbon"
+            required
+            minlength="2"
+            maxlength="80"
+            autocomplete="off"
+          />
+          <div class="field-row">
+            <div>
+              <label for="days">Days</label
+              ><input
+                id="days"
+                name="days"
+                type="number"
+                value="3"
+                min="1"
+                max="30"
+                required
+              />
+            </div>
+            <div>
+              <label for="budget">Budget · PLN</label
+              ><input
+                id="budget"
+                name="budget"
+                type="number"
+                value="2000"
+                min="50"
+                max="1000000"
+                step="0.01"
+                required
+              />
+            </div>
+          </div>
+          <label for="date"
+            >Departure <span class="optional">optional</span></label
+          >
+          <input id="date" name="date" type="date" />
+          <button class="primary" id="plan-button" type="submit">
+            Build my itinerary
+            <span
+              ><svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                <path d="M3 13 13 3M3 3h10v10" /></svg
+            ></span>
+          </button>
+        </form>
+        <p class="small muted">
+          One adult · one-way flight estimate<br />Hotel nights = days − 1
+        </p>
+      </div>
+      <div class="sidebar-footer">
+        <span class="status-dot" id="connection-dot"></span
+        ><span id="connection">Connecting…</span
+        ><button id="reconnect" hidden>Reconnect</button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <span class="workspace"
+          >TRAVEL WORKSPACE <span>/</span> <b id="current-city">Lisbon</b></span
+        >
+        <div class="header-actions">
+          <span class="mode" id="mode">Loading</span
+          ><button class="text-button" id="new-trip">
+            New trip
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13 13 3M3 3h10v10" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section class="intro" id="intro">
+        <div class="intro-copy">
+          <div class="eyebrow">LESS RESEARCH. MORE POSSIBILITY.</div>
+          <h2>Make room<br />for <em>somewhere new.</em></h2>
+          <p>
+            Shape a trip around your time, your budget,<br />and the things
+            you’re curious about.
+          </p>
+        </div>
+        <div
+          class="landscape"
+          role="img"
+          aria-label="Abstract illustration of a warm sun over coastal hills"
+        >
+          <div class="sun"></div>
+          <div class="hill back"></div>
+          <div class="hill front"></div>
+          <div class="water"></div>
+          <div class="landscape-label">
+            38°43′ N &nbsp; 9°08′ W<br /><strong
+              >Somewhere worth slowing down.</strong
+            >
+          </div>
+        </div>
+      </section>
+      <div class="notice" id="notice">Loading workspace…</div>
+      <section class="conversation-section">
+        <div class="section-heading">
+          <h3>Your travel notebook</h3>
+          <button class="text-button" id="export" disabled>
+            Download notes ↓
+          </button>
+        </div>
+        <div
+          id="conversation"
+          aria-label="Conversation"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          <article class="message assistant welcome">
+            <div class="message-label">HORYZONTY</div>
+            <div class="message-content">
+              Start with a destination and a few details. We’ll take it from
+              there.
+            </div>
+          </article>
+        </div>
+        <div class="suggestions">
+          <button
+            type="button"
+            data-prompt="Plan a relaxed trip with local food and time to explore."
+          >
+            Take it slow
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13 13 3M3 3h10v10" />
+            </svg></button
+          ><button
+            type="button"
+            data-prompt="Find museums and cultural attractions."
+          >
+            A little culture
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13 13 3M3 3h10v10" />
+            </svg></button
+          ><button
+            type="button"
+            data-prompt="Help me plan on a smaller budget."
+          >
+            Keep it affordable
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13 13 3M3 3h10v10" />
+            </svg>
+          </button>
+        </div>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="message">Message</label
+          ><textarea
+            id="message"
+            placeholder="Tell me what a good trip looks like…"
+            maxlength="4000"
+            rows="1"
+            required
+          ></textarea
+          ><button type="submit" id="send" aria-label="Send message">↑</button>
+        </form>
+        <div class="composer-footer">
+          <span id="activity" role="status">Your next chapter starts here.</span
+          ><span
+            >AI & sample data can be inaccurate. Verify before booking.</span
+          >
+        </div>
+      </section>
+      <footer>
+        HORYZONTY <span>Made for curious people.</span>
+        <a href="/docs" target="_blank" rel="noopener"
+          >API docs
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+            <path d="M3 13 13 3M3 3h10v10" /></svg
+        ></a>
+      </footer>
+    </main>
+  </body>
+</html>

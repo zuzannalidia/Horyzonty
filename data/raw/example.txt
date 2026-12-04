@@ -1,0 +1,2 @@
+This is a Horyzonty ingestion test document, not a destination guide.
+Add your own licensed UTF-8 travel notes in this directory. Name each file after its destination, for example Lisbon.txt. The filename becomes the city metadata and the source is displayed as local:Lisbon.txt. Check all practical details before travelling.
